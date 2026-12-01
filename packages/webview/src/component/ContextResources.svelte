@@ -60,7 +60,8 @@ function getNotPermittedHelp(podsPermitted: boolean, deploymentsPermitted: boole
     </div>
   </div>
   {#if !permitted('pods') || !permitted('deployments')}
-    <Tooltip tip={getNotPermittedHelp(permitted('pods'), permitted('deployments'))}
-      ><div><Icon icon={faQuestionCircle} /></div></Tooltip>
+    <Tooltip tip={getNotPermittedHelp(permitted('pods'), permitted('deployments'))}>
+      <div><Icon icon={faQuestionCircle} /></div>
+    </Tooltip>
   {/if}
 </div>
