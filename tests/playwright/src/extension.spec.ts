@@ -9,7 +9,6 @@ import {
   expect,
   PreferencesPage,
   RunnerOptions,
-  StatusBar,
   test,
   withMockedOpenFileDialog,
 } from '@podman-desktop/tests-playwright';
@@ -172,7 +171,13 @@ test.describe.serial('Kubernetes Contexts with Dashboard stopped, then started',
       await settings.expandPreferencesTab();
       const preferences = await settings.openTabPage(PreferencesPage);
       await preferences.selectKubeFile(profileKubeconfig);
-      await new StatusBar(page).validateKubernetesContext(PRIMARY_CONTEXT);
+      // The status bar icon keeps this attribute across stable and prerelease builds.
+      const contextButton = page
+        .getByRole('contentinfo', { name: 'Status Bar' })
+        .getByRole('button')
+        .filter({ has: page.locator('[data-task-button="Current Kubernetes context" i]') });
+      await expect(contextButton).toBeVisible();
+      await expect(contextButton).toHaveText(PRIMARY_CONTEXT);
 
       webview = await contextsWebview(runner, page, navigationBar);
       await expect(webview.getByRole('table', { name: 'Contexts' })).toBeVisible();
